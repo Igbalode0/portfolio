@@ -1,0 +1,142 @@
+/* Fontshare: Clash Display + Satoshi | Google: Inter */
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap");
+/* Google fonts double as a high-quality fallback if Fontshare is unreachable:
+   Space Grotesk ~ Clash Display (display), Inter = body. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-clash: "Clash Display";
+  --font-satoshi: "Satoshi";
+
+  /* Light — warm editorial paper */
+  --bg: 250 249 246;        /* #FAF9F6 */
+  --surface: 255 255 255;   /* #FFFFFF */
+  --ink: 12 12 11;          /* #0C0C0B */
+  --muted: 92 90 84;        /* #5C5A54 */
+  --faint: 168 164 154;     /* #A8A49A */
+  --line: 18 18 18;         /* used with low alpha */
+}
+
+.dark {
+  /* Dark — graphite */
+  --bg: 10 10 10;           /* #0A0A0A */
+  --surface: 20 20 19;      /* #141413 */
+  --ink: 244 243 238;       /* #F4F3EE */
+  --muted: 165 162 153;     /* #A5A299 */
+  --faint: 96 94 88;        /* #605E58 */
+  --line: 245 245 245;      /* used with low alpha */
+}
+
+@layer base {
+  * {
+    @apply border-line/10;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis controls scroll when active; disable native smooth to avoid conflict */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #c6a87d;
+    color: #0a0a0a;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+    font-weight: 600;
+  }
+
+  /* Custom themed scrollbar (desktop) */
+  @media (pointer: fine) {
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgb(var(--faint) / 0.5);
+      border-radius: 999px;
+      border: 3px solid rgb(var(--bg));
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #c6a87d; }
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-container px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Section index eyebrow: "01 — About" */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-satoshi text-xs font-medium uppercase tracking-ultra text-muted;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Fine paper grain to add tactile depth without hurting perf */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark .grain::after {
+    mix-blend-mode: screen;
+    opacity: 0.05;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* The reveal mask used by RevealText for line-by-line entrances */
+  .reveal-mask { overflow: hidden; display: block; }
+}
+
+/* Respect reduced motion across the whole experience */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
