@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE } from "@/lib/data";
+import { Analytics } from "@vercel/analytics/next";
 
 const title = `${SITE.shortName} — ${SITE.roles[0]}`;
 const description = SITE.tagline;
@@ -71,7 +72,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="grain">{children}</body>
+      <body className="grain">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
