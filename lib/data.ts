@@ -11,7 +11,7 @@ export const SITE = {
   phone: "07062868259",
   socials: {
     linkedin: "https://www.linkedin.com/",
-    github: "https://github.com/",
+    github: "https://github.com/Igbalode0/portfolio/",
   },
 } as const;
 
