@@ -35,6 +35,11 @@ export default function Footer() {
                 Email
               </a>
             </li>
+            <li>
+              <a href={`tel:+234${SITE.phone.slice(1)}`} className="link-underline text-muted hover:text-ink">
+                Phone
+              </a>
+            </li>
           </ul>
         </div>
 

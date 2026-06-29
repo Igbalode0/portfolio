@@ -7,7 +7,8 @@ export const SITE = {
   roles: ["Digital Product Builder", "Web Developer", "Product Designer"],
   tagline:
     "I design and build modern websites, dashboards, and digital products that solve real business problems.",
-  email: "seojuneunjung@gmail.com",
+  email: "emmanuelgesa04@gmail.com",
+  phone: "07062868259",
   socials: {
     linkedin: "https://www.linkedin.com/",
     github: "https://github.com/",

@@ -7,9 +7,10 @@ import RevealText from "@/components/ui/RevealText";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 const CHANNELS = [
+  { label: "Email", href: `mailto:${SITE.email}`, handle: SITE.email },
+  { label: "Phone", href: `tel:+234${SITE.phone.slice(1)}`, handle: SITE.phone },
   { label: "LinkedIn", href: SITE.socials.linkedin, handle: "in/emmanuelgesa" },
   { label: "GitHub", href: SITE.socials.github, handle: "@emmanuelgesa" },
-  { label: "Email", href: `mailto:${SITE.email}`, handle: SITE.email },
 ];
 
 export default function Contact() {
@@ -75,7 +76,7 @@ export default function Contact() {
           initial="hidden"
           whileInView="show"
           viewport={inView}
-          className="mx-auto mt-14 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line/10 bg-line/10 sm:grid-cols-3"
+          className="mx-auto mt-14 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line/10 bg-line/10 sm:grid-cols-2"
         >
           {CHANNELS.map((c) => {
             const external = c.href.startsWith("http");
